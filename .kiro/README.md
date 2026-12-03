@@ -1,0 +1,1 @@
+This directory is intentionally tracked so the repository retains a place for project Kiro configuration. Add the existing `.kiro` configuration files here when they are available; do not commit secrets or machine-specific credentials.
