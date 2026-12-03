@@ -1,0 +1,678 @@
+{
+  "pbtResults": {
+    "2.6 Write property test for idempotence and no mutation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796215048405
+    },
+    "2.7 Write property test for resolved vows disappearing": {
+      "status": "passed",
+      "lastRunTimestamp": 1796215612934
+    },
+    "3.3 Write property test for the open condition": {
+      "status": "passed",
+      "lastRunTimestamp": 1796216123343
+    },
+    "4.3 Write property test for the valid range": {
+      "status": "passed",
+      "lastRunTimestamp": 1796217031270
+    },
+    "4.4 Write property test for the formula": {
+      "status": "passed",
+      "lastRunTimestamp": 1796217144733
+    },
+    "4.5 Write property test for determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1796217237821
+    }
+  },
+  "executionHistory": {
+    "1.1 Get the user's answers to the three Open Decisions and record them in design.md": [
+      {
+        "executionId": "8fab3867-50b5-40c1-8243-ca10982ffebb",
+        "chatSessionId": "sess_5a7bc99b-2d7b-4d2e-bab6-4a189d6ec1c0",
+        "timestamp": 1796214066652
+      },
+      {
+        "executionId": "8fab3867-50b5-40c1-8243-ca10982ffebb",
+        "chatSessionId": "sess_5a7bc99b-2d7b-4d2e-bab6-4a189d6ec1c0",
+        "timestamp": 1796214385489
+      }
+    ],
+    "1. Confirm open decisions before the affected implementation tasks": [
+      {
+        "executionId": "8fab3867-50b5-40c1-8243-ca10982ffebb",
+        "chatSessionId": "sess_5a7bc99b-2d7b-4d2e-bab6-4a189d6ec1c0",
+        "timestamp": 1796214385703
+      }
+    ],
+    "2.1 Create `core/vows.js` with `splitSentences`, `isVow`, `detectVows`, `resolveVow`, `readResolvedVows`, `writeResolvedVows`": [
+      {
+        "executionId": "d69e632c-701a-475e-9609-ca1597e2b0a2",
+        "chatSessionId": "sess_bfdda59a-1a4e-41e8-aab9-3c7dd637e2a3",
+        "timestamp": 1796214426980
+      },
+      {
+        "executionId": "d69e632c-701a-475e-9609-ca1597e2b0a2",
+        "chatSessionId": "sess_bfdda59a-1a4e-41e8-aab9-3c7dd637e2a3",
+        "timestamp": 1796214490895
+      }
+    ],
+    "2. Implement `core/vows.js` (pure vow detection and storage)": [
+      {
+        "executionId": "d69e632c-701a-475e-9609-ca1597e2b0a2",
+        "chatSessionId": "sess_bfdda59a-1a4e-41e8-aab9-3c7dd637e2a3",
+        "timestamp": 1796214491070
+      }
+    ],
+    "2.2 Write unit tests in `core/tests/vows.test.js`": [
+      {
+        "executionId": "77d69d03-862e-4099-94c5-fdcef556e896",
+        "chatSessionId": "sess_f6811a0d-7c25-4e84-9fc1-7307386b9579",
+        "timestamp": 1796214805042
+      },
+      {
+        "executionId": "77d69d03-862e-4099-94c5-fdcef556e896",
+        "chatSessionId": "sess_f6811a0d-7c25-4e84-9fc1-7307386b9579",
+        "timestamp": 1796214848948
+      }
+    ],
+    "2.3 Write property test for detection scope, order and dedup": [
+      {
+        "executionId": "dc5b3566-41d9-4d45-9786-65dc07f8c637",
+        "chatSessionId": "sess_876095a2-2433-4e3d-9136-132d53fc328e",
+        "timestamp": 1796214894298
+      },
+      {
+        "executionId": "dc5b3566-41d9-4d45-9786-65dc07f8c637",
+        "chatSessionId": "sess_876095a2-2433-4e3d-9136-132d53fc328e",
+        "timestamp": 1796214971044
+      }
+    ],
+    "2.6 Write property test for idempotence and no mutation": [
+      {
+        "executionId": "a03d5820-ed7c-4e3d-835f-34a9f1426e56",
+        "chatSessionId": "sess_77332f45-42da-4057-aa0b-76c12d56babc",
+        "timestamp": 1796215010194
+      },
+      {
+        "executionId": "a03d5820-ed7c-4e3d-835f-34a9f1426e56",
+        "chatSessionId": "sess_77332f45-42da-4057-aa0b-76c12d56babc",
+        "timestamp": 1796215058412
+      }
+    ],
+    "2.7 Write property test for resolved vows disappearing": [
+      {
+        "executionId": "0bf361b4-72f5-4146-baa3-c962b039e7af",
+        "chatSessionId": "sess_d5c82a6e-d215-4cc6-891d-f1ab2a6ccaed",
+        "timestamp": 1796215571281
+      },
+      {
+        "executionId": "0bf361b4-72f5-4146-baa3-c962b039e7af",
+        "chatSessionId": "sess_d5c82a6e-d215-4cc6-891d-f1ab2a6ccaed",
+        "timestamp": 1796215630508
+      }
+    ],
+    "2.8 Write property test for storage round trip": [
+      {
+        "executionId": "a1559b11-62b3-434d-88b4-73afc62115db",
+        "chatSessionId": "sess_599ccdec-6d44-4096-b053-4e70e6e1411a",
+        "timestamp": 1796215687266
+      },
+      {
+        "executionId": "a1559b11-62b3-434d-88b4-73afc62115db",
+        "chatSessionId": "sess_599ccdec-6d44-4096-b053-4e70e6e1411a",
+        "timestamp": 1796215789197
+      }
+    ],
+    "3.1 Create `core/gateStatus.js` with `getGateStatus(answers, unresolvedVows)`": [
+      {
+        "executionId": "29d9c27e-7049-4a82-8a63-57a469270151",
+        "chatSessionId": "sess_de96706b-98b6-4b7f-8359-80c94572467d",
+        "timestamp": 1796215921246
+      },
+      {
+        "executionId": "29d9c27e-7049-4a82-8a63-57a469270151",
+        "chatSessionId": "sess_de96706b-98b6-4b7f-8359-80c94572467d",
+        "timestamp": 1796215975799
+      }
+    ],
+    "3. Implement `core/gateStatus.js` (pure gate evaluation)": [
+      {
+        "executionId": "29d9c27e-7049-4a82-8a63-57a469270151",
+        "chatSessionId": "sess_de96706b-98b6-4b7f-8359-80c94572467d",
+        "timestamp": 1796215975975
+      }
+    ],
+    "3.3 Write property test for the open condition": [
+      {
+        "executionId": "33c0d399-c434-48d7-a1fc-76c001707d4a",
+        "chatSessionId": "sess_5db9a049-00d4-42f2-a3c1-0a2fd82fbc19",
+        "timestamp": 1796216062964
+      },
+      {
+        "executionId": "33c0d399-c434-48d7-a1fc-76c001707d4a",
+        "chatSessionId": "sess_5db9a049-00d4-42f2-a3c1-0a2fd82fbc19",
+        "timestamp": 1796216135738
+      }
+    ],
+    "4.1 Create `core/ghostScore.js` with `getGhostScore` and `getGhostScoreLevel`": [
+      {
+        "executionId": "f0e9ab47-32f7-4f9c-8704-9219c0be55f6",
+        "chatSessionId": "sess_fa640964-61af-4549-9d1b-80dcaf4bf864",
+        "timestamp": 1796216754944
+      },
+      {
+        "executionId": "f0e9ab47-32f7-4f9c-8704-9219c0be55f6",
+        "chatSessionId": "sess_fa640964-61af-4549-9d1b-80dcaf4bf864",
+        "timestamp": 1796216806101
+      }
+    ],
+    "4. Implement `core/ghostScore.js` (pure scoring)": [
+      {
+        "executionId": "f0e9ab47-32f7-4f9c-8704-9219c0be55f6",
+        "chatSessionId": "sess_fa640964-61af-4549-9d1b-80dcaf4bf864",
+        "timestamp": 1796216806262
+      }
+    ],
+    "4.2 Write unit tests in `core/tests/ghostScore.test.js`": [
+      {
+        "executionId": "43115aa9-88bf-4a64-a02e-9204fa590efe",
+        "chatSessionId": "sess_3409a96a-2d80-46ca-8c64-0b9f21cbdcce",
+        "timestamp": 1796216850103
+      },
+      {
+        "executionId": "43115aa9-88bf-4a64-a02e-9204fa590efe",
+        "chatSessionId": "sess_3409a96a-2d80-46ca-8c64-0b9f21cbdcce",
+        "timestamp": 1796216935795
+      }
+    ],
+    "4.3 Write property test for the valid range": [
+      {
+        "executionId": "3d7c681e-2f88-48a1-9ebf-393a56392be9",
+        "chatSessionId": "sess_da6b3eef-bfb1-4998-8aa5-f00bbfe30894",
+        "timestamp": 1796216982259
+      },
+      {
+        "executionId": "3d7c681e-2f88-48a1-9ebf-393a56392be9",
+        "chatSessionId": "sess_da6b3eef-bfb1-4998-8aa5-f00bbfe30894",
+        "timestamp": 1796217043196
+      }
+    ],
+    "4.4 Write property test for the formula": [
+      {
+        "executionId": "089e6308-9020-46f1-8e75-2eb01bc0c042",
+        "chatSessionId": "sess_3f81e583-0eb3-4aea-be68-57f4e4459d0e",
+        "timestamp": 1796217094558
+      },
+      {
+        "executionId": "089e6308-9020-46f1-8e75-2eb01bc0c042",
+        "chatSessionId": "sess_3f81e583-0eb3-4aea-be68-57f4e4459d0e",
+        "timestamp": 1796217157068
+      }
+    ],
+    "4.5 Write property test for determinism": [
+      {
+        "executionId": "c03ebc6c-6c2e-476d-b2df-b9fb17f3f40f",
+        "chatSessionId": "sess_0cade580-7ab7-4c23-9d61-4efbb0917937",
+        "timestamp": 1796217204439
+      },
+      {
+        "executionId": "c03ebc6c-6c2e-476d-b2df-b9fb17f3f40f",
+        "chatSessionId": "sess_0cade580-7ab7-4c23-9d61-4efbb0917937",
+        "timestamp": 1796217255059
+      }
+    ],
+    "5. Checkpoint - Pure core modules": [
+      {
+        "executionId": "5ea2fa9d-ff67-43b1-bbc6-f1720c4800c6",
+        "chatSessionId": "sess_5bc53f05-d3f9-4659-b284-0504f0b0bd11",
+        "timestamp": 1796217344418
+      },
+      {
+        "executionId": "5ea2fa9d-ff67-43b1-bbc6-f1720c4800c6",
+        "chatSessionId": "sess_5bc53f05-d3f9-4659-b284-0504f0b0bd11",
+        "timestamp": 1796217388512
+      }
+    ],
+    "6.1 Add re-export lines to `core/index.js`": [
+      {
+        "executionId": "60e0148f-8b98-4ddd-981a-c46c1f4bfae3",
+        "chatSessionId": "sess_2a5c1a4a-a86f-4550-972a-aa4b3f241bc3",
+        "timestamp": 1796217442119
+      },
+      {
+        "executionId": "60e0148f-8b98-4ddd-981a-c46c1f4bfae3",
+        "chatSessionId": "sess_2a5c1a4a-a86f-4550-972a-aa4b3f241bc3",
+        "timestamp": 1796217490830
+      }
+    ],
+    "6. Re-export the new pure modules from `core/index.js`": [
+      {
+        "executionId": "60e0148f-8b98-4ddd-981a-c46c1f4bfae3",
+        "chatSessionId": "sess_2a5c1a4a-a86f-4550-972a-aa4b3f241bc3",
+        "timestamp": 1796217491127
+      }
+    ],
+    "7.1 Create `core/ui/theme.css`": [
+      {
+        "executionId": "5a14f39d-5d32-43f5-8725-2d3526632b85",
+        "chatSessionId": "sess_bcea32b4-a9fc-43b8-8bbd-4866ce8ddc2d",
+        "timestamp": 1796217537435
+      },
+      {
+        "executionId": "5a14f39d-5d32-43f5-8725-2d3526632b85",
+        "chatSessionId": "sess_bcea32b4-a9fc-43b8-8bbd-4866ce8ddc2d",
+        "timestamp": 1796217650680
+      }
+    ],
+    "7. Create the shared stylesheet": [
+      {
+        "executionId": "5a14f39d-5d32-43f5-8725-2d3526632b85",
+        "chatSessionId": "sess_bcea32b4-a9fc-43b8-8bbd-4866ce8ddc2d",
+        "timestamp": 1796217650816
+      }
+    ],
+    "8.1 Create `core/ui/effects.js`": [
+      {
+        "executionId": "50982189-c2b7-4b7f-aa74-74b284bd4483",
+        "chatSessionId": "sess_6e2d4fea-a37b-4510-b87e-ff032e4266c5",
+        "timestamp": 1796217734852
+      },
+      {
+        "executionId": "50982189-c2b7-4b7f-aa74-74b284bd4483",
+        "chatSessionId": "sess_6e2d4fea-a37b-4510-b87e-ff032e4266c5",
+        "timestamp": 1796217835034
+      }
+    ],
+    "8.2 Create `core/ui/mascot.js`": [
+      {
+        "executionId": "50982189-c2b7-4b7f-aa74-74b284bd4483",
+        "chatSessionId": "sess_6e2d4fea-a37b-4510-b87e-ff032e4266c5",
+        "timestamp": 1796217735693
+      },
+      {
+        "executionId": "50982189-c2b7-4b7f-aa74-74b284bd4483",
+        "chatSessionId": "sess_6e2d4fea-a37b-4510-b87e-ff032e4266c5",
+        "timestamp": 1796217835339
+      }
+    ],
+    "8. Implement shared effects and mascot": [
+      {
+        "executionId": "50982189-c2b7-4b7f-aa74-74b284bd4483",
+        "chatSessionId": "sess_6e2d4fea-a37b-4510-b87e-ff032e4266c5",
+        "timestamp": 1796217835466
+      }
+    ],
+    "9.1 Create `core/ui/story.js` with `createStoryController` (pages, navigation, saving)": [
+      {
+        "executionId": "5318fb4e-9f9d-44df-92ca-487d7ef25c73",
+        "chatSessionId": "sess_be830cde-8f90-4a06-89a7-717ed139ea65",
+        "timestamp": 1796217930911
+      },
+      {
+        "executionId": "5318fb4e-9f9d-44df-92ca-487d7ef25c73",
+        "chatSessionId": "sess_be830cde-8f90-4a06-89a7-717ed139ea65",
+        "timestamp": 1796218080346
+      }
+    ],
+    "9.2 Add the Vowkeeper to `core/ui/story.js`": [
+      {
+        "executionId": "5318fb4e-9f9d-44df-92ca-487d7ef25c73",
+        "chatSessionId": "sess_be830cde-8f90-4a06-89a7-717ed139ea65",
+        "timestamp": 1796218089023
+      },
+      {
+        "executionId": "5318fb4e-9f9d-44df-92ca-487d7ef25c73",
+        "chatSessionId": "sess_be830cde-8f90-4a06-89a7-717ed139ea65",
+        "timestamp": 1796218273582
+      }
+    ],
+    "9.5 Add the `core/ui` re-exports to `core/index.js`": [
+      {
+        "executionId": "5318fb4e-9f9d-44df-92ca-487d7ef25c73",
+        "chatSessionId": "sess_be830cde-8f90-4a06-89a7-717ed139ea65",
+        "timestamp": 1796218089196
+      },
+      {
+        "executionId": "5318fb4e-9f9d-44df-92ca-487d7ef25c73",
+        "chatSessionId": "sess_be830cde-8f90-4a06-89a7-717ed139ea65",
+        "timestamp": 1796218274118
+      }
+    ],
+    "9.3 Add haunted spots and glossary flip cards to `core/ui/story.js`": [
+      {
+        "executionId": "5318fb4e-9f9d-44df-92ca-487d7ef25c73",
+        "chatSessionId": "sess_be830cde-8f90-4a06-89a7-717ed139ea65",
+        "timestamp": 1796218279550
+      },
+      {
+        "executionId": "5318fb4e-9f9d-44df-92ca-487d7ef25c73",
+        "chatSessionId": "sess_be830cde-8f90-4a06-89a7-717ed139ea65",
+        "timestamp": 1796218531773
+      }
+    ],
+    "9.4 Add the gate test page, Ghost Score and summary to `core/ui/story.js`": [
+      {
+        "executionId": "5318fb4e-9f9d-44df-92ca-487d7ef25c73",
+        "chatSessionId": "sess_be830cde-8f90-4a06-89a7-717ed139ea65",
+        "timestamp": 1796218535873
+      },
+      {
+        "executionId": "5318fb4e-9f9d-44df-92ca-487d7ef25c73",
+        "chatSessionId": "sess_be830cde-8f90-4a06-89a7-717ed139ea65",
+        "timestamp": 1796218764902
+      }
+    ],
+    "9. Implement the story controller": [
+      {
+        "executionId": "5318fb4e-9f9d-44df-92ca-487d7ef25c73",
+        "chatSessionId": "sess_be830cde-8f90-4a06-89a7-717ed139ea65",
+        "timestamp": 1796218765080
+      }
+    ],
+    "10. Checkpoint - Shared core and UI layer": [
+      {
+        "executionId": "8fc14750-cd8b-4760-a21b-275b3c469cd9",
+        "chatSessionId": "sess_5341ecf9-5750-4812-a301-c1ab94bdf9c8",
+        "timestamp": 1796218856825
+      },
+      {
+        "executionId": "8fc14750-cd8b-4760-a21b-275b3c469cd9",
+        "chatSessionId": "sess_5341ecf9-5750-4812-a301-c1ab94bdf9c8",
+        "timestamp": 1796218933718
+      }
+    ],
+    "11.1 Update `apps/weekly-log/index.html`, `style.css`, `ui.js`": [
+      {
+        "executionId": "f3d1a9d4-0a20-481e-bbc9-e99633d430dd",
+        "chatSessionId": "sess_8e81bb51-ee7e-401a-bf6c-b36802f28ff0",
+        "timestamp": 1796219001437
+      },
+      {
+        "executionId": "f3d1a9d4-0a20-481e-bbc9-e99633d430dd",
+        "chatSessionId": "sess_8e81bb51-ee7e-401a-bf6c-b36802f28ff0",
+        "timestamp": 1796219176852
+      }
+    ],
+    "11. Convert the Weekly Log app": [
+      {
+        "executionId": "f3d1a9d4-0a20-481e-bbc9-e99633d430dd",
+        "chatSessionId": "sess_8e81bb51-ee7e-401a-bf6c-b36802f28ff0",
+        "timestamp": 1796219177068
+      }
+    ],
+    "11.2 Add export tests under `apps/weekly-log/tests/`": [
+      {
+        "executionId": "344ded23-7a6c-44ef-b41d-94d473fd72a5",
+        "chatSessionId": "sess_7695c6a1-f50a-4202-9af2-de72c3547051",
+        "timestamp": 1796219251233
+      },
+      {
+        "executionId": "cd968650-9ccf-4e70-a9b3-f22ec62348ef",
+        "chatSessionId": "sess_7695c6a1-f50a-4202-9af2-de72c3547051",
+        "timestamp": 1796219547634
+      }
+    ],
+    "12.1 Update `apps/handover-pack/index.html`, `style.css`, `ui.js`": [
+      {
+        "executionId": "32f52c17-696e-4d93-8c23-9678469f2f44",
+        "chatSessionId": "sess_8d069e07-3d04-48c2-85d8-af7d757b6e22",
+        "timestamp": 1796219616667
+      },
+      {
+        "executionId": "32f52c17-696e-4d93-8c23-9678469f2f44",
+        "chatSessionId": "sess_8d069e07-3d04-48c2-85d8-af7d757b6e22",
+        "timestamp": 1796219756664
+      }
+    ],
+    "12. Convert the Handover Pack app": [
+      {
+        "executionId": "32f52c17-696e-4d93-8c23-9678469f2f44",
+        "chatSessionId": "sess_8d069e07-3d04-48c2-85d8-af7d757b6e22",
+        "timestamp": 1796219756898
+      }
+    ],
+    "13.1 Write Playwright tests in `e2e/story-flow.spec.js`": [
+      {
+        "executionId": "40a227d6-b4b6-46bb-9ed5-9e8e5fdb9ed2",
+        "chatSessionId": "sess_0f9461a0-a33a-4735-bded-48ac53124e26",
+        "timestamp": 1796219795395
+      },
+      {
+        "executionId": "40a227d6-b4b6-46bb-9ed5-9e8e5fdb9ed2",
+        "chatSessionId": "sess_0f9461a0-a33a-4735-bded-48ac53124e26",
+        "timestamp": 1796220569107
+      }
+    ],
+    "13. End-to-end coverage": [
+      {
+        "executionId": "40a227d6-b4b6-46bb-9ed5-9e8e5fdb9ed2",
+        "chatSessionId": "sess_0f9461a0-a33a-4735-bded-48ac53124e26",
+        "timestamp": 1796220569201
+      }
+    ],
+    "14.1 Create `README.md` at the project root with the Vowkeeper note": [
+      {
+        "executionId": "a7e808cb-d2bf-4936-b501-5b7952f94b6c",
+        "chatSessionId": "sess_e1391277-abaf-4b60-acc0-91df461fdc03",
+        "timestamp": 1796220617365
+      },
+      {
+        "executionId": "a7e808cb-d2bf-4936-b501-5b7952f94b6c",
+        "chatSessionId": "sess_e1391277-abaf-4b60-acc0-91df461fdc03",
+        "timestamp": 1796220684628
+      }
+    ],
+    "14.2 Update `.kiro/steering/workbook-ghost.md`": [
+      {
+        "executionId": "a7e808cb-d2bf-4936-b501-5b7952f94b6c",
+        "chatSessionId": "sess_e1391277-abaf-4b60-acc0-91df461fdc03",
+        "timestamp": 1796220617680
+      },
+      {
+        "executionId": "a7e808cb-d2bf-4936-b501-5b7952f94b6c",
+        "chatSessionId": "sess_e1391277-abaf-4b60-acc0-91df461fdc03",
+        "timestamp": 1796220685054
+      }
+    ],
+    "14. Write-up and steering": [
+      {
+        "executionId": "a7e808cb-d2bf-4936-b501-5b7952f94b6c",
+        "chatSessionId": "sess_e1391277-abaf-4b60-acc0-91df461fdc03",
+        "timestamp": 1796220685134
+      }
+    ],
+    "15. Final checkpoint - Full suite": [
+      {
+        "executionId": "7ad85372-927a-488e-83ce-d61ed4b7251f",
+        "chatSessionId": "sess_e2ec7223-5351-4c12-8151-97c7cf120243",
+        "timestamp": 1796220737116
+      },
+      {
+        "executionId": "7ad85372-927a-488e-83ce-d61ed4b7251f",
+        "chatSessionId": "sess_e2ec7223-5351-4c12-8151-97c7cf120243",
+        "timestamp": 1796220786197
+      }
+    ],
+    "16. Free-direction decorative motion in effects and story": [
+      {
+        "executionId": "c65442d0-61d6-45c6-bbab-191290e68c57",
+        "chatSessionId": "sess_e2ec7223-5351-4c12-8151-97c7cf120243",
+        "timestamp": 1796221591201
+      },
+      {
+        "executionId": "c65442d0-61d6-45c6-bbab-191290e68c57",
+        "chatSessionId": "sess_e2ec7223-5351-4c12-8151-97c7cf120243",
+        "timestamp": 1796221759783
+      }
+    ],
+    "17. Playful microcopy and \"Add your own app\" docs": [
+      {
+        "executionId": "4086ccad-f0d1-4aa3-9935-b1391c5bec7d",
+        "chatSessionId": "sess_e2ec7223-5351-4c12-8151-97c7cf120243",
+        "timestamp": 1796229264769
+      },
+      {
+        "executionId": "4086ccad-f0d1-4aa3-9935-b1391c5bec7d",
+        "chatSessionId": "sess_e2ec7223-5351-4c12-8151-97c7cf120243",
+        "timestamp": 1796229378480
+      }
+    ],
+    "18. Fragments and ghost expressions": [
+      {
+        "executionId": "820a0355-8b7f-4c52-98b5-40481f8c28ef",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796278485898
+      },
+      {
+        "executionId": "820a0355-8b7f-4c52-98b5-40481f8c28ef",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796278842671
+      }
+    ],
+    "19. Assembly and final reveal": [
+      {
+        "executionId": "cc6b3f4f-3bb7-4d13-97f7-92e5c1ec0589",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796279642768
+      },
+      {
+        "executionId": "cc6b3f4f-3bb7-4d13-97f7-92e5c1ec0589",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796280012487
+      }
+    ],
+    "20. Three-state gate (sealed, ajar, open)": [
+      {
+        "executionId": "a50648a4-4838-447c-b599-e7207bc45b7c",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796280993543
+      },
+      {
+        "executionId": "a50648a4-4838-447c-b599-e7207bc45b7c",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796281377517
+      }
+    ],
+    "21. Palette and contrast (color-only change)": [
+      {
+        "executionId": "9c889ac9-3bfb-4144-a9a3-c941b911c54f",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796281443474
+      },
+      {
+        "executionId": "9c889ac9-3bfb-4144-a9a3-c941b911c54f",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796281697661
+      }
+    ],
+    "21. Palette and contrast (color and background only)": [
+      {
+        "executionId": "d343f1e0-37db-4f0f-a9bc-1c861a25c94f",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796282423796
+      },
+      {
+        "executionId": "d343f1e0-37db-4f0f-a9bc-1c861a25c94f",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796282925504
+      }
+    ],
+    "22. Start over on the gate test page in every state": [
+      {
+        "executionId": "b430ac49-cc23-4e2f-a39b-35ee4bffd2a5",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796305326739
+      },
+      {
+        "executionId": "b430ac49-cc23-4e2f-a39b-35ee4bffd2a5",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796305449749
+      }
+    ],
+    "23. Pale palette and door-sealing guard ghosts": [
+      {
+        "executionId": "68c968fe-13ab-43d9-9234-4c65c225eaf2",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796305949211
+      },
+      {
+        "executionId": "68c968fe-13ab-43d9-9234-4c65c225eaf2",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796306591809
+      }
+    ],
+    "24. Gate test layout: Start over near the top, no duplicate reason list": [
+      {
+        "executionId": "305f2c74-56bc-4ce2-aafe-659e939346c0",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796307322911
+      },
+      {
+        "executionId": "dfb88395-c241-4e06-acbd-6d7dcdae6041",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796307912783
+      }
+    ],
+    "25. Welcome-back message and export confirmation": [
+      {
+        "executionId": "dfb88395-c241-4e06-acbd-6d7dcdae6041",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796307913379
+      },
+      {
+        "executionId": "dfb88395-c241-4e06-acbd-6d7dcdae6041",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796308062639
+      }
+    ],
+    "26. Past handovers list in Handover Pack": [
+      {
+        "executionId": "e53c8b28-06ef-4e14-9c43-2b5f9b17c38f",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796308390430
+      },
+      {
+        "executionId": "e53c8b28-06ef-4e14-9c43-2b5f9b17c38f",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796310442183
+      }
+    ],
+    "27. Saved entries with status, Keep and Close, in both apps": [
+      {
+        "executionId": "2b223d5f-7d7c-41b3-a834-aeed905a841b",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796311068412
+      },
+      {
+        "executionId": "2b223d5f-7d7c-41b3-a834-aeed905a841b",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796311589640
+      }
+    ],
+    "28. Blurred haunted house in the page background": [
+      {
+        "executionId": "bb7b1dee-5c42-4b2a-870b-1a1a574f572c",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796312023343
+      },
+      {
+        "executionId": "bb7b1dee-5c42-4b2a-870b-1a1a574f572c",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796312252240
+      }
+    ],
+    "29. Front page and deploy folder for a public demo": [
+      {
+        "executionId": "9bae1a2e-9c9b-4f3e-869d-251d6e34ff9e",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796314870908
+      },
+      {
+        "executionId": "9bae1a2e-9c9b-4f3e-869d-251d6e34ff9e",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796315083148
+      }
+    ]
+  }
+}

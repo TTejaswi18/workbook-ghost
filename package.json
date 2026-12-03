@@ -1,0 +1,23 @@
+{
+  "name": "workbook-ghost",
+  "version": "1.0.0",
+  "description": "Zero-dependency, browser-only workbook tool with shared core engine.",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/.bin/jest core/tests/ --no-coverage",
+    "test:e2e": "playwright test",
+    "build:dist": "node scripts/build-dist.mjs"
+  },
+  "devDependencies": {
+    "@jest/globals": "^29.7.0",
+    "@playwright/test": "^1.65.1",
+    "fast-check": "^3.22.0",
+    "jest": "^29.7.0",
+    "jest-environment-node": "^29.7.0",
+    "serve": "^14.2.8"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {}
+  }
+}

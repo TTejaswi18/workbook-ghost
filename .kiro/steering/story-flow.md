@@ -1,0 +1,3 @@
+# Story flow
+
+Each app is a page-by-page haunted story. Only one page is visible at a time, and pages slide in one after another: (1) sealed gate, (2) chapter 1, (3) chapter 2, (4) chapter 3 with haunted spots and the Vowkeeper, (5) chapter 4 with glossary flip cards, (6) gate test. The visual reference is design-reference/story-preview.html, so read it before any UI task. Rules: plain CSS and vanilla JavaScript only, no external libraries or fonts; every animation has a prefers-reduced-motion fallback; shared logic lives in core/, shared look lives in core/ui/, and each app folder only supplies its question configuration and accent color. Never change existing localStorage keys, and keep all existing tests passing.
