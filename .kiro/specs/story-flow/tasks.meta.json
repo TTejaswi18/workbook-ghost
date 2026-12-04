@@ -673,6 +673,18 @@
         "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
         "timestamp": 1796315083148
       }
+    ],
+    "30. Restructure into shared/ and per-app folders (move and fix paths only)": [
+      {
+        "executionId": "03971f7e-37e1-4b63-8ce7-996f4ce296ad",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796393605916
+      },
+      {
+        "executionId": "03971f7e-37e1-4b63-8ce7-996f4ce296ad",
+        "chatSessionId": "sess_d73da862-b641-4d7a-87e6-d2592286ee25",
+        "timestamp": 1796394957350
+      }
     ]
   }
 }

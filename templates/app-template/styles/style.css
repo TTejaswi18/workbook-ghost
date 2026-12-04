@@ -1,0 +1,12 @@
+/*
+ * templates/app-template/styles/style.css
+ * Shared look lives in shared/story-ui/theme.css. Keep this file small:
+ * only your accent color and any layout that is specific to your app.
+ *
+ * The accent is chosen with <body data-accent="..."> in index.html.
+ * The shared theme maps 'orange' and 'purple' to its --orange and --purple
+ * variables. To use your own color, define a variable here and use it for
+ * app-specific pieces, for example:
+ *
+ *   .my-panel { --my-accent: var(--mint-text); border-color: var(--my-accent); }
+ */

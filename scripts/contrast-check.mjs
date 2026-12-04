@@ -1,12 +1,12 @@
 // scripts/contrast-check.mjs
 // Prints the WCAG contrast ratio of every text/background pair used by
-// core/ui/theme.css, for the light and dark theme. Run: node scripts/contrast-check.mjs
+// shared/story-ui/theme.css, for the light and dark theme. Run: node scripts/contrast-check.mjs
 // Colors are read from the theme file, so the table cannot drift from the CSS.
 // Exit code 1 if any pair fails.
 
 import { readFileSync } from 'node:fs';
 
-const css = readFileSync(new URL('../core/ui/theme.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../shared/story-ui/theme.css', import.meta.url), 'utf8');
 
 // Returns { name: value } for every custom property in one CSS block body.
 function readVars(block) {

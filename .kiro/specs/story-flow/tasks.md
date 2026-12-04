@@ -384,6 +384,25 @@ Hard constraints that apply to every task:
   - Do not change app or core behaviour, storage keys or any test assertion.
   - Verify by serving `dist/` with a static server and loading `/`, `/apps/weekly-log/` and `/apps/handover-pack/` in a browser with no errors and no 404 requests. End with `node --experimental-vm-modules node_modules/jest/bin/jest.js core/tests/ apps/weekly-log/tests/ apps/handover-pack/tests/` and report the pass count.
 
+- [x] 30. Restructure into shared/ and per-app folders (move and fix paths only)
+
+  - Record baseline results first: run all unit tests and the Playwright e2e suite on the current layout and note which tests pass and fail.
+  - Move files with `git mv` so history is kept. `core/` becomes `shared/`: `index.js` stays the single public entry point at `shared/index.js`; engine modules go to `shared/knowledge-engine/`, `glossary.js` to `shared/glossary/`, `gapDetector.js` and `vows.js` to `shared/open-item-detection/`, `store.js` and `sessionData.js` to `shared/storage/`, `core/ui/*` to `shared/story-ui/`, `core/tests/` to `shared/tests/`.
+  - `apps/weekly-log/` and `apps/handover-pack/` move to root `weekly-log/` and `handover-pack/`, each with `index.html`, `styles/`, `scripts/` and `tests/`. `apps/_template/` moves to `templates/app-template/` in the same shape. The e2e specs move to `tests/e2e/`.
+  - Fix every path: HTML links, imports, tests, `playwright.config.js`, `package.json` scripts, `scripts/*.mjs` and the e2e URLs and import paths. No code, design, behaviour, storage key or test-assertion changes.
+  - Check before removing anything. Create no empty folders.
+  - Verify with all unit tests, the e2e suite compared against the baseline, and browser checks of both apps and the landing page.
+
+- [ ] 31. Consolidate duplicated app helpers into `shared/story-ui/panel.js`
+
+  - Move only helpers that are genuinely duplicated in `weekly-log/scripts/ui.js` and `handover-pack/scripts/ui.js` into `shared/story-ui/panel.js`, re-exported through `shared/index.js`. Keep app-specific text, export formats and workflows in each app.
+  - The DOM, text, classes, messages and behaviour stay identical. Verify with all tests and browser checks of both apps.
+
+- [ ] 32. Documentation, Kiro configuration and build update
+
+  - Rewrite `README.md` from the actual source. Update `.kiro/steering`, `.kiro/hooks`, `.kiro/README.md`, `CONTRIBUTING.md` and `docs/PROJECT_STATUS.md` for the new layout, keeping existing rules.
+  - Update `scripts/build-dist.mjs`, rebuild `dist/` and `dist.zip`, refresh the GitHub Pages copy in `docs/`, check for committed secrets, and re-run all checks.
+
 ## Notes
 
 - Tasks marked with `*` are optional and can be skipped for a faster MVP. Core implementation tasks are not optional.

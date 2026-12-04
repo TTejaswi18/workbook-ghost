@@ -9,11 +9,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const zip = join(root, 'dist.zip');
 
-// Returns true if a path should be left out of dist (tests, template, dotfiles).
+// Returns true if a path should be left out of dist (tests and dotfiles).
 function isExcluded(sourcePath) {
   const parts = sourcePath.split(sep);
   if (parts.includes('tests')) return true;
-  if (parts.includes('_template')) return true;
   return parts.some((part) => part === '.gitkeep');
 }
 
@@ -59,9 +58,9 @@ function main() {
   rmSync(dist, { recursive: true, force: true });
   mkdirSync(dist, { recursive: true });
   copyFileSync(join(root, 'index.html'), join(dist, 'index.html'));
-  copyFolder('core');
-  copyFolder(join('apps', 'weekly-log'));
-  copyFolder(join('apps', 'handover-pack'));
+  copyFolder('shared');
+  copyFolder('weekly-log');
+  copyFolder('handover-pack');
   makeZip();
   if (existsSync(zip)) console.log(`Created dist/ and dist.zip (${statSync(zip).size} bytes)`);
 }

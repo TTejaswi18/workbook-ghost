@@ -4,7 +4,10 @@
   "description": "Zero-dependency, browser-only workbook tool with shared core engine.",
   "type": "module",
   "scripts": {
-    "test": "node --experimental-vm-modules node_modules/.bin/jest core/tests/ --no-coverage",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest shared/tests/ --no-coverage",
+    "test:weekly-log": "node --experimental-vm-modules node_modules/jest/bin/jest.js shared/tests/ weekly-log/tests/",
+    "test:handover-pack": "node --experimental-vm-modules node_modules/jest/bin/jest.js shared/tests/ handover-pack/tests/",
+    "test:all": "node --experimental-vm-modules node_modules/jest/bin/jest.js shared/tests/ weekly-log/tests/ handover-pack/tests/",
     "test:e2e": "playwright test",
     "build:dist": "node scripts/build-dist.mjs"
   },
@@ -18,6 +21,7 @@
   },
   "jest": {
     "testEnvironment": "node",
-    "transform": {}
+    "transform": {},
+    "testPathIgnorePatterns": ["/node_modules/", "/tests/e2e/", "/dist/", "/docs/"]
   }
 }
