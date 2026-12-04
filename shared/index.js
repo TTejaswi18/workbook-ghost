@@ -343,3 +343,5 @@ export function isEntryClosed(sessionId) {
 export function setEntryClosed(sessionId, closed) {
   return store.writeClosed(requireAppId(), sessionId, closed);
 }
+// Bottom-panel helpers used by both apps (DOM helpers, clear-all, storage banner, entry rows).
+export { el, button, todayString, showStorageBanner, runClearAll, buildClearControl, buildEntryRow } from './story-ui/panel.js';

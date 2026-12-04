@@ -9,9 +9,6 @@ import {
   assembleSummary,
   getGlossary,
   getAllSessionIds,
-  clearAllData,
-  countEntries,
-  isStorageAvailable,
   createStoryController,
   popConfirmation,
   detectVows,
@@ -22,6 +19,12 @@ import {
   isEntryClosed,
   setEntryClosed,
   HONESTY_NOTE,
+  el,
+  button,
+  todayString,
+  showStorageBanner,
+  buildClearControl,
+  buildEntryRow,
 } from '../../shared/index.js';
 import { questions } from './questions.js';
 import { getISOWeekRange } from './weekUtils.js';
@@ -40,26 +43,6 @@ const SAMPLE_ANSWERS = [
   'I will send the handover notes by Monday.',
   'Budget review on Tuesday. The team agreed to freeze new requests.',
 ];
-
-// ---------------------------------------------------------------------------
-// Small DOM helpers
-// ---------------------------------------------------------------------------
-
-// Creates an element with optional class and text. Returns the element.
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-// Creates a button with a label and click handler. Returns the button.
-function button(label, onClick, className) {
-  const btn = el('button', className || 'btn', label);
-  btn.type = 'button';
-  btn.addEventListener('click', onClick);
-  return btn;
-}
 
 // ---------------------------------------------------------------------------
 // Week and session helpers (existing ISO-week log)
@@ -168,14 +151,6 @@ function summaryToText(summary) {
 // Export
 // ---------------------------------------------------------------------------
 
-// Returns today's date as yyyy-mm-dd (local time).
-function todayString() {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${now.getFullYear()}-${month}-${day}`;
-}
-
 // Builds the export object from stored completed sessions. The pure work is
 // done in exportBuilder.js; this passes in the storage and date helpers.
 function buildExport() {
@@ -212,29 +187,19 @@ function exportData(message) {
 // Past weeks panel (history, export, clear all data)
 // ---------------------------------------------------------------------------
 
-// Builds one list row: the label button (shows the summary), the first words
-// of chapter 1, the status line as text, and Keep / Close (or Reopen).
-// The entry being written now has no Keep/Close buttons.
-function buildEntryRow(entry, summaryBox, onChange) {
+// Options for a saved-entry row: the label (the entry being written now is
+// marked "(current)"), what the label button shows, and whether Keep/Close
+// buttons appear (the current entry has none).
+function rowOptions(entry, summaryBox) {
   const isCurrent = entry.sessionId === currentSessionId;
-  const row = el('li', 'entry-row');
-  const label = isCurrent ? `${entry.label} (current)` : entry.label;
-  row.appendChild(button(label, () => {
-    summaryBox.textContent = summaryToText(assembleSummary(entry.handle));
-    summaryBox.hidden = false;
-  }, 'btn'));
-  if (entry.first !== '') row.appendChild(el('p', 'entry-first', `Chapter 1: ${entry.first}`));
-  row.appendChild(el('p', 'entry-status', `Status: ${entry.statusText}${entry.closed ? ', closed' : ''}`));
-  if (isCurrent) return row;
-  const actions = el('div', 'row');
-  if (entry.closed) {
-    actions.appendChild(button('Reopen', () => onChange(entry.sessionId, false, 'Reopened.'), 'btn'));
-  } else {
-    actions.appendChild(button('Keep', () => onChange(entry.sessionId, false, 'Kept. It stays in the open list.'), 'btn'));
-    actions.appendChild(button('Close', () => onChange(entry.sessionId, true, 'Closed. You can reopen it from the Closed list.'), 'btn'));
-  }
-  row.appendChild(actions);
-  return row;
+  return {
+    label: isCurrent ? `${entry.label} (current)` : entry.label,
+    onShow: () => {
+      summaryBox.textContent = summaryToText(assembleSummary(entry.handle));
+      summaryBox.hidden = false;
+    },
+    showActions: !isCurrent,
+  };
 }
 
 // Builds a heading plus a list for some entries.
@@ -243,7 +208,7 @@ function buildEntryGroup(title, entries, emptyText, summaryBox, onChange) {
   group.appendChild(el('h3', null, title));
   if (entries.length === 0) group.appendChild(el('p', 'log-message', emptyText));
   const list = el('ul', 'log-list');
-  entries.forEach((entry) => list.appendChild(buildEntryRow(entry, summaryBox, onChange)));
+  entries.forEach((entry) => list.appendChild(buildEntryRow(entry, rowOptions(entry, summaryBox), onChange)));
   group.appendChild(list);
   return group;
 }
@@ -265,37 +230,6 @@ function buildHistory(summaryBox) {
   return wrap;
 }
 
-// Builds the clear-all control with a confirmation step. Clearing removes this
-// app's data only, so the page reloads afterwards to start from a clean story.
-function buildClearControl(message) {
-  const wrap = el('div', 'row');
-  const ask = button('Clear all data', () => {
-    const count = countEntries(APP_ID);
-    message.textContent = `This will permanently delete ${count} stored ${count === 1 ? 'entry' : 'entries'}.`;
-    wrap.replaceChildren(
-      button('Delete everything', () => runClearAll(message), 'btn main'),
-      button('Cancel', renderLog, 'btn'),
-    );
-  }, 'btn');
-  wrap.appendChild(ask);
-  return wrap;
-}
-
-// Runs the clear. On success reloads the page; on failure shows a message.
-function runClearAll(message) {
-  let result;
-  try {
-    result = clearAllData(APP_ID);
-  } catch (error) {
-    result = { removed: 0, failed: true };
-  }
-  if (result.failed) {
-    message.textContent = 'Your data could not be deleted. No entries were removed.';
-    return;
-  }
-  window.location.reload();
-}
-
 // Fills the log panel. Runs at start and each time the panel is opened.
 function renderLog(note) {
   const panel = document.getElementById('log');
@@ -311,7 +245,7 @@ function renderLog(note) {
     buildHistory(summaryBox),
     summaryBox,
     exportRow,
-    buildClearControl(message),
+    buildClearControl(APP_ID, message, renderLog),
     message,
   );
 }
@@ -319,14 +253,6 @@ function renderLog(note) {
 // ---------------------------------------------------------------------------
 // Startup
 // ---------------------------------------------------------------------------
-
-// Shows the storage warning banner when localStorage is unavailable.
-function showStorageBanner() {
-  if (isStorageAvailable()) return;
-  const banner = document.getElementById('banner');
-  banner.className = 'warning-banner';
-  banner.textContent = 'Warning: browser storage is unavailable. Your data will be lost when you close this page.';
-}
 
 // Starts the app: story first, then the past-weeks panel.
 function start() {

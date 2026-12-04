@@ -393,7 +393,7 @@ Hard constraints that apply to every task:
   - Check before removing anything. Create no empty folders.
   - Verify with all unit tests, the e2e suite compared against the baseline, and browser checks of both apps and the landing page.
 
-- [ ] 31. Consolidate duplicated app helpers into `shared/story-ui/panel.js`
+- [-] 31. Consolidate duplicated app helpers into `shared/story-ui/panel.js`
 
   - Move only helpers that are genuinely duplicated in `weekly-log/scripts/ui.js` and `handover-pack/scripts/ui.js` into `shared/story-ui/panel.js`, re-exported through `shared/index.js`. Keep app-specific text, export formats and workflows in each app.
   - The DOM, text, classes, messages and behaviour stay identical. Verify with all tests and browser checks of both apps.
