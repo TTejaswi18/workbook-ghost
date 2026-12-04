@@ -2,6 +2,8 @@
   "name": "workbook-ghost",
   "version": "1.0.0",
   "description": "Zero-dependency, browser-only workbook tool with shared core engine.",
+  "license": "MIT",
+  "repository": {"type": "git", "url": "https://github.com/TTejaswi18/workbook-ghost.git"},
   "type": "module",
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/.bin/jest shared/tests/ --no-coverage",
@@ -9,7 +11,8 @@
     "test:handover-pack": "node --experimental-vm-modules node_modules/jest/bin/jest.js shared/tests/ handover-pack/tests/",
     "test:all": "node --experimental-vm-modules node_modules/jest/bin/jest.js shared/tests/ weekly-log/tests/ handover-pack/tests/",
     "test:e2e": "playwright test",
-    "build:dist": "node scripts/build-dist.mjs"
+    "build:dist": "node scripts/build-dist.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
   },
   "devDependencies": {
     "@jest/globals": "^29.7.0",

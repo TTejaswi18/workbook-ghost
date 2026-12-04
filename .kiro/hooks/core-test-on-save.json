@@ -2,12 +2,12 @@
   "version": "v1",
   "hooks": [
     {
-      "name": "Run core tests on save",
+      "name": "Run shared tests on save",
       "trigger": "PostFileSave",
-      "matcher": "core/",
+      "matcher": "shared/",
       "action": {
         "type": "agent",
-        "prompt": "A file in core/ was just saved. Run the unit tests now by executing the test command for the project (node --experimental-vm-modules node_modules/.bin/jest core/tests/ --no-coverage, or the equivalent if a different test runner is configured). Report the result clearly: if all tests pass, say so in one line. If any test fails, list each failing test name, the assertion that failed, and the file it is in. Do not proceed with any other work until the test run is complete."
+        "prompt": "A file in shared/ was just saved. Run the tests now with `npm run test:all` (unit and property-based tests for shared/, weekly-log/ and handover-pack/). Properties P1–P14 and the story-flow and Vowkeeper properties 1–16 must stay green. Report the result clearly: if all tests pass, say so in one line. If any test fails, list each failing test name, the assertion that failed, and the file it is in. Do not proceed with any other work until the test run is complete."
       }
     }
   ]

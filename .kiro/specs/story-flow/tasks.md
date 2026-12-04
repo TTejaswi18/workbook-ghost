@@ -393,12 +393,12 @@ Hard constraints that apply to every task:
   - Check before removing anything. Create no empty folders.
   - Verify with all unit tests, the e2e suite compared against the baseline, and browser checks of both apps and the landing page.
 
-- [-] 31. Consolidate duplicated app helpers into `shared/story-ui/panel.js`
+- [x] 31. Consolidate duplicated app helpers into `shared/story-ui/panel.js`
 
   - Move only helpers that are genuinely duplicated in `weekly-log/scripts/ui.js` and `handover-pack/scripts/ui.js` into `shared/story-ui/panel.js`, re-exported through `shared/index.js`. Keep app-specific text, export formats and workflows in each app.
   - The DOM, text, classes, messages and behaviour stay identical. Verify with all tests and browser checks of both apps.
 
-- [ ] 32. Documentation, Kiro configuration and build update
+- [x] 32. Documentation, Kiro configuration and build update
 
   - Rewrite `README.md` from the actual source. Update `.kiro/steering`, `.kiro/hooks`, `.kiro/README.md`, `CONTRIBUTING.md` and `docs/PROJECT_STATUS.md` for the new layout, keeping existing rules.
   - Update `scripts/build-dist.mjs`, rebuild `dist/` and `dist.zip`, refresh the GitHub Pages copy in `docs/`, check for committed secrets, and re-run all checks.
