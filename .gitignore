@@ -1,4 +1,40 @@
-﻿dist/
-dist.zip
+# Dependencies
 node_modules/
+
+# Build output and generated test artifacts
+/dist/
+/build/
+/coverage/
+
+# Temporary files and logs
+*.tmp
+*.temp
+*.log
+logs/
+tmp/
+temp/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+
+# Keep Kiro project configuration tracked
+!.kiro/
+!.kiro/**
+
+# Local build zip and Playwright screenshots
+dist.zip
 test-results/
+playwright-report/

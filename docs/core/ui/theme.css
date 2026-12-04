@@ -1,0 +1,759 @@
+/* Workbook Ghost shared theme.
+   Plain CSS, no external fonts or links, no app names.
+   Each app picks its accent with <body data-accent="orange"> or "purple".
+   Theme: follows the system (prefers-color-scheme); set
+   <html data-theme="light"> or "dark" to override. No sound. */
+
+:root {
+  /* Palette (exact): navy #101824, amber #fe9c02, steel blue #6794b3,
+     muted magenta #a55f91, soft mint #97c8ab. Use these for fills and
+     borders. For TEXT use the -text variants below, which are tinted per
+     theme so every pair reaches 4.5:1. */
+  --navy: #101824;
+  --amber: #fe9c02;
+  --blue: #6794b3;
+  --magenta: #a55f91;
+  --mint: #97c8ab;
+  /* Pale tints of the same hues, for fills and cards. Text on them is navy. */
+  --pale-amber: #fbe3bf;
+  --pale-blue: #d6e3ec;
+  --pale-magenta: #ead6e4;
+  --pale-mint: #dcede2;
+  --on-amber: #101824;
+  --on-blue: #101824;
+  --on-mint: #101824;
+  --white: #ffffff;
+  --on-magenta: #101824;
+  --cheek: #e3bcd6; /* light tint of magenta, mascot cheeks */
+  --ghost-body: var(--white); /* mascot body and eye shine */
+  /* Palette as r, g, b triples, for washes with alpha. */
+  --navy-rgb: 16, 24, 36;
+  --amber-rgb: 254, 156, 2;
+  --blue-rgb: 103, 148, 179;
+  --magenta-rgb: 165, 95, 145;
+  --mint-rgb: 151, 200, 171;
+
+  /* Light theme: near-white base, pastel washes, opaque white cards */
+  --bg: #f7faf8;
+  --card: #ffffff;
+  --ink: #101824;
+  --muted: #4a5a66;
+  --line: #c9d9d0;
+  --edge: #6f8279;
+  --wash-blue: 0.22;
+  --wash-mint: 0.22;
+  --wash-magenta: 0.2;
+  --wash-amber: 0.2;
+  --chapter-wash: 0.24;
+  --amber-text: #8a4f00;
+  --blue-text: #2f6283;
+  --magenta-text: #85406f;
+  --mint-text: #2d6a47;
+  --villa: #aebcd4; /* soft pale blue silhouette */
+  --villa-window: #f3c98a;
+  --moon: #e4cfde;
+  --villa-opacity: 0.5;
+  --fog-a: rgba(var(--magenta-rgb), 0.14);
+  --fog-b: rgba(var(--mint-rgb), 0.2);
+  --scrim: rgba(var(--navy-rgb), 0.6);
+  --mark-amber: #ffd28d;
+  --mark-magenta: #e4cfde;
+  --orange: var(--amber);
+  --purple: var(--blue);
+  --orange-text: var(--amber-text);
+  --purple-text: var(--blue-text);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101824;
+    --card: #232b36; /* navy mixed with 8% white, opaque */
+    --wash-blue: 0.18;
+    --wash-mint: 0.15;
+    --wash-magenta: 0.18;
+    --wash-amber: 0.15;
+    --chapter-wash: 0.18;
+    --villa: #25344a; /* navy tint, slightly lighter than --bg */
+    --villa-window: #fe9c02;
+    --moon: #3b4a63;
+    --villa-opacity: 0.7;
+    --fog-a: rgba(var(--magenta-rgb), 0.16);
+    --fog-b: rgba(var(--blue-rgb), 0.16);
+    --ink: #eaf2ee;
+    --muted: #a9b8b3;
+    --line: #2c3848;
+    --edge: #6b7f8f;
+    --amber-text: #fe9c02;
+    --blue-text: #8fb8d4;
+    --magenta-text: #d49bc4;
+    --mint-text: #97c8ab;
+    --mark-amber: #5f4824;
+    --mark-magenta: #4b3953;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #101824;
+  --card: #232b36; /* navy mixed with 8% white, opaque */
+  --wash-blue: 0.18;
+  --wash-mint: 0.15;
+  --wash-magenta: 0.18;
+  --wash-amber: 0.15;
+  --chapter-wash: 0.18;
+  --villa: #25344a;
+  --villa-window: #fe9c02;
+  --moon: #3b4a63;
+  --villa-opacity: 0.7;
+  --fog-a: rgba(var(--magenta-rgb), 0.16);
+  --fog-b: rgba(var(--blue-rgb), 0.16);
+  --ink: #eaf2ee;
+  --muted: #a9b8b3;
+  --line: #2c3848;
+  --edge: #6b7f8f;
+  --amber-text: #fe9c02;
+  --blue-text: #8fb8d4;
+  --magenta-text: #d49bc4;
+  --mint-text: #97c8ab;
+  --mark-amber: #5f4824;
+  --mark-magenta: #4b3953;
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  /* Large soft washes over the base: steel blue top-left, magenta bottom-right,
+     mint low-centre and a small amber glow near the gate. */
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(70vmax 60vmax at 0% 0%, rgba(var(--blue-rgb), var(--wash-blue)), transparent 70%),
+    radial-gradient(70vmax 60vmax at 100% 100%, rgba(var(--magenta-rgb), var(--wash-magenta)), transparent 70%),
+    radial-gradient(80vmax 40vmax at 50% 100%, rgba(var(--mint-rgb), var(--wash-mint)), transparent 70%),
+    radial-gradient(22vmax 22vmax at 50% 38%, rgba(var(--amber-rgb), var(--wash-amber)), transparent 70%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  --accent: var(--orange);
+  --accent-pale: var(--pale-amber);
+  --accent-text: var(--orange-text);
+  --on-accent: var(--on-amber);
+}
+body[data-accent="orange"] { --accent: var(--orange); --accent-pale: var(--pale-amber); --accent-text: var(--orange-text); --on-accent: var(--on-amber); }
+/* "purple" is the historical attribute name; the Handover Pack accent is steel blue. */
+body[data-accent="purple"] { --accent: var(--purple); --accent-pale: var(--pale-blue); --accent-text: var(--purple-text); --on-accent: var(--on-blue); }
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+p, li, label, .sum, .bubble { overflow-wrap: anywhere; }
+img, svg { max-width: 100%; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* ---------- Chapter background layer (cross-fades to one wash per page) ---------- */
+/* story.js writes data-page (0 to 5) and data-gate (sealed, ajar, open) on its container. */
+.bgwash { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+/* Blurred haunted villa: first child, so it sits under the washes and the fog. */
+.bgwash .villa {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 62vh;
+  max-width: 100%;
+  display: block;
+  opacity: var(--villa-opacity);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.villa .v-body { fill: var(--villa); }
+.villa .v-tree { fill: none; stroke: var(--villa); stroke-width: 7; stroke-linecap: round; }
+.villa .v-moon { fill: var(--moon); }
+.villa .v-win { fill: var(--villa-window); opacity: 0.7; animation: villa-flicker 6s ease-in-out infinite; }
+.villa .v-win-1 { animation-duration: 8s; animation-delay: -2s; }
+.villa .v-win-2 { animation-duration: 5s; animation-delay: -4s; }
+.villa .v-win-3 { animation-duration: 9s; animation-delay: -1s; }
+@keyframes villa-flicker { 0%, 100% { opacity: 0.7; } 45% { opacity: 0.35; } 55% { opacity: 0.8; } }
+.bgwash i { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; }
+.bgwash .w-magenta { background: radial-gradient(90vmax 80vmax at 70% 30%, rgba(var(--magenta-rgb), var(--chapter-wash)), transparent 75%); }
+.bgwash .w-blue { background: radial-gradient(90vmax 80vmax at 30% 30%, rgba(var(--blue-rgb), var(--chapter-wash)), transparent 75%); }
+.bgwash .w-mint { background: radial-gradient(90vmax 80vmax at 50% 60%, rgba(var(--mint-rgb), var(--chapter-wash)), transparent 75%); }
+.bgwash .w-amber { background: radial-gradient(90vmax 80vmax at 50% 40%, rgba(var(--amber-rgb), var(--chapter-wash)), transparent 75%); }
+.bgwash .w-mix {
+  background:
+    radial-gradient(80vmax 70vmax at 15% 30%, rgba(var(--magenta-rgb), var(--chapter-wash)), transparent 75%),
+    radial-gradient(80vmax 70vmax at 85% 70%, rgba(var(--blue-rgb), var(--chapter-wash)), transparent 75%);
+}
+[data-page="0"] .w-magenta,
+[data-page="1"] .w-blue,
+[data-page="2"] .w-mint,
+[data-page="3"] .w-amber,
+[data-page="4"] .w-mix,
+[data-page="5"][data-gate="sealed"] .w-magenta,
+[data-page="5"][data-gate="ajar"] .w-amber,
+[data-page="5"][data-gate="open"] .w-mint { opacity: 1; }
+
+/* ---------- Keyframes ---------- */
+@keyframes drift { to { transform: translate(18vmax, -6vmax); } }
+@keyframes float { 50% { transform: translateY(-22px) rotate(6deg); } }
+@keyframes flick { 50% { transform: scale(1.06) rotate(-2deg); opacity: 0.85; } }
+@keyframes puff { to { opacity: 0; transform: scale(1.4); filter: blur(6px); } }
+@keyframes fly { to { transform: translate(calc(100vw + 140px), -50px); } }
+@keyframes run { to { transform: translateX(var(--rx)); } }
+@keyframes shake { 20%, 60% { transform: translateX(-8px) rotate(-6deg); } 40%, 80% { transform: translateX(8px) rotate(6deg); } }
+@keyframes jump { 30% { transform: translateY(-30px) scale(1.12); } 60% { transform: translateY(0) scale(0.96); } }
+@keyframes pop { to { transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(var(--rot)); opacity: 0; } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes cardin { from { opacity: 0; transform: translateY(-24px) scale(0.8); } }
+@keyframes peek { 0% { transform: translateY(20px); opacity: 0; } 25%, 70% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-20px); opacity: 0; } }
+
+/* ---------- Atmosphere ---------- */
+.fog, .deep {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.fog i {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--fog-a), transparent);
+  animation: drift 28s ease-in-out infinite alternate;
+}
+.fog i:nth-child(1) { left: -20vmax; top: 5vh; }
+.fog i:nth-child(2) { background: radial-gradient(closest-side, var(--fog-b), transparent); right: -25vmax; bottom: -10vh; animation-duration: 36s; animation-direction: alternate-reverse; }
+.deep span {
+  position: absolute;
+  opacity: 0.2;
+  transition: transform 0.3s ease-out;
+  animation: float 9s ease-in-out infinite;
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px 16px 170px;
+}
+/* Text that sits on the page background gets an opaque card surface. The
+   box-shadow ring adds the padding without moving anything. */
+.top, .story-error, .note {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 0 0 6px var(--card);
+}
+.top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.logo { font: 700 1.2rem Georgia, serif; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab {
+  border: 1px solid var(--edge);
+  background: var(--card);
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+.tab[aria-selected="true"] { background: var(--accent-pale); color: var(--on-accent); border-color: var(--accent-text); font-weight: 700; }
+
+.candles { display: flex; gap: 6px; font-size: 1.3rem; }
+/* Only the flame fades, so the "lit" and "unlit" text stays fully readable. */
+.candles .candle > span { filter: grayscale(1); opacity: 0.35; transition: 0.4s; }
+.candles .candle.lit > span { filter: none; opacity: 1; animation: flick 1.6s infinite; }
+
+/* ---------- Pages (one visible at a time, slide in and out) ---------- */
+.book { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
+.page {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.45s, transform 0.45s, visibility 0s 0.45s;
+  background: var(--card);
+  border: 2px solid var(--tone, var(--blue-text));
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 0 28px -14px var(--tone, var(--accent));
+  align-self: start;
+}
+/* Palette-tinted page borders (text-safe tints, 3:1 against the card). */
+.page:nth-child(1), .page:nth-child(5), [data-gate="sealed"] .page:nth-child(6) { --tone: var(--magenta-text); }
+.page:nth-child(2) { --tone: var(--blue-text); }
+.page:nth-child(3), [data-gate="open"] .page:nth-child(6) { --tone: var(--mint-text); }
+.page:nth-child(4), [data-gate="ajar"] .page:nth-child(6) { --tone: var(--amber-text); }
+.page.left { transform: translateX(-60px); }
+.page.on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s 0.15s, transform 0.45s 0.15s, visibility 0s;
+}
+
+.lead, .nar, .hint, .muted { color: var(--muted); }
+.lead { margin: 8px 0 14px; }
+.welcome-back { margin: 0 0 14px; font-weight: 600; }
+.nar { font-style: italic; margin: 2px 0 8px; }
+.hint { font-size: 0.9rem; margin-bottom: 8px; }
+.muted { font-size: 0.9rem; }
+.chap { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); font-weight: 700; }
+
+.strip {
+  position: relative;
+  height: 84px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 2.4rem;
+  border-bottom: 1px dashed var(--line);
+  margin-bottom: 12px;
+}
+.runner { position: absolute; left: 56px; top: 22px; font-size: 1.8rem; pointer-events: none; }
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.btn {
+  border: 1px solid var(--accent-text);
+  background: transparent;
+  color: var(--accent-text);
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+.btn.main { background: var(--accent-pale); color: var(--on-accent); border-color: var(--accent-text); font-weight: 700; }
+
+/* ---------- Gate, cobwebs, guard ghosts ---------- */
+.gatewrap { --gap: clamp(8px, 6vw, 60px); display: flex; justify-content: center; align-items: flex-end; gap: var(--gap); margin: 18px 0 6px; }
+.gate {
+  position: relative;
+  width: 140px;
+  height: 160px;
+  flex: 0 0 auto;
+  border-radius: 70px 70px 4px 4px;
+  background: var(--bg);
+  border: 2px solid var(--accent-text);
+  overflow: hidden;
+  perspective: 400px;
+}
+.door { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--accent-pale); border: 1px solid var(--navy); transition: transform 1.3s ease; }
+.door.l { left: 0; transform-origin: left; }
+.door.r { right: 0; transform-origin: right; }
+.gate.open .door.l { transform: rotateY(-110deg); }
+.gate.open .door.r { transform: rotateY(110deg); }
+.glow { position: absolute; inset: 0; background: radial-gradient(circle, var(--pale-mint), transparent 70%); opacity: 0; transition: opacity 1s; }
+.gate.open .glow { opacity: 0.95; }
+/* Gate scene panel: solid fill by state, with the text colour that passes on it.
+   sealed = magenta + white, ajar = amber + navy, open = mint + navy. */
+.gate-scene {
+  --scene-bg: var(--pale-magenta);
+  --scene-edge: var(--magenta);
+  --scene-ink: var(--on-magenta);
+  background: var(--scene-bg);
+  border: 2px solid var(--scene-edge);
+  color: var(--scene-ink);
+  border-radius: 14px;
+  padding: 8px 12px;
+  margin: 10px 0;
+}
+.gate-scene[data-state="ajar"] { --scene-bg: var(--pale-amber); --scene-edge: var(--amber); --scene-ink: var(--on-amber); }
+.gate-scene[data-state="open"] { --scene-bg: var(--pale-mint); --scene-edge: var(--mint); --scene-ink: var(--on-mint); }
+.gate-scene .gate-status { margin: 4px 0; }
+/* Gate state colors: doors, glow and cobwebs match the panel. */
+.gate { border-color: var(--scene-ink, var(--accent-text)); }
+.gate.sealed .door { background: var(--pale-magenta); }
+.gate.sealed .glow { background: radial-gradient(circle, var(--pale-magenta), transparent 70%); }
+.gate.ajar .door { background: var(--pale-amber); }
+.gate.ajar .glow { background: radial-gradient(circle, var(--pale-amber), transparent 70%); }
+.gate.open .door { background: var(--pale-mint); }
+.web { color: var(--scene-ink, var(--magenta-text)); }
+.web {
+  position: absolute;
+  inset: -12px;
+  font-size: 8rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.6s, transform 0.6s;
+}
+.gate.locked .web { opacity: 0.9; transform: scale(1); }
+.gate.tight .web { transform: scale(1.25); }
+.guard { position: relative; z-index: 2; font-size: 3rem; pointer-events: none; animation: float 4s ease-in-out infinite; transition: opacity 0.8s, transform 0.8s; }
+/* Guard ghosts by gate state. --dir is +1 for the left guard (moves right) and -1 for the right one. */
+.gatewrap > .guard:first-child { --dir: 1; }
+.gatewrap > .guard:last-child { --dir: -1; }
+.door.l { --d: -1; }
+.door.r { --d: 1; }
+/* Sealed: float up to the doors, lean in and push again and again; the doors shudder with each push. */
+.gate-scene[data-state="sealed"] .guard { animation: guard-push 2.6s ease-in-out infinite; }
+.gate-scene[data-state="sealed"] .door { animation: door-shudder 2.6s ease-in-out infinite; }
+/* Ajar: strain against the crack, nearly shut it, slip back. The gap flickers between 4 and 10 degrees. */
+.gate-scene[data-state="ajar"] .guard { animation: guard-strain 2.2s ease-in-out infinite; }
+.gate-scene[data-state="ajar"] .door { animation: door-flicker 2.2s ease-in-out infinite; }
+@keyframes guard-push {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(calc(var(--dir) * (var(--gap) + 6px)), -10px) rotate(calc(var(--dir) * 10deg)); }
+  30%, 50%, 70%, 90% { transform: translate(calc(var(--dir) * (var(--gap) + 16px)), -6px) rotate(calc(var(--dir) * 20deg)); }
+  40%, 60%, 80% { transform: translate(calc(var(--dir) * (var(--gap) + 6px)), -10px) rotate(calc(var(--dir) * 10deg)); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes door-shudder {
+  0%, 20%, 100% { transform: rotateY(0deg); }
+  30%, 50%, 70%, 90% { transform: rotateY(calc(var(--d) * -3deg)); }
+  40%, 60%, 80% { transform: rotateY(0deg); }
+}
+@keyframes guard-strain {
+  0%, 40%, 75%, 100% { transform: translate(calc(var(--dir) * (var(--gap) - 4px)), -4px) rotate(calc(var(--dir) * 8deg)); }
+  25%, 60% { transform: translate(calc(var(--dir) * (var(--gap) + 14px)), -6px) rotate(calc(var(--dir) * 20deg)); }
+}
+@keyframes door-flicker {
+  0%, 40%, 75%, 100% { transform: rotateY(calc(var(--d) * 10deg)); }
+  25%, 60% { transform: rotateY(calc(var(--d) * 4deg)); }
+}
+/* Reduced motion: guards stand beside the doors, doors show their final position. */
+@media (prefers-reduced-motion: reduce) {
+  .gate-scene .guard, .gate-scene .door { animation: none !important; }
+}
+.guard.off { opacity: 0; transform: translateY(-30px); }
+
+/* Three gate states (task 20): sealed = shut and thickly webbed, ajar = about 10% open. */
+.gate.sealed .door.l, .gate.sealed .door.r { transform: none; }
+.gate.sealed .web { opacity: 1; transform: scale(1.25); text-shadow: 0 0 6px var(--magenta); }
+.gate.ajar .door.l { transform: rotateY(-10deg); }
+.gate.ajar .door.r { transform: rotateY(10deg); }
+.gate.ajar .glow { opacity: 0.3; }
+.gate.ajar .web { opacity: 0.4; transform: scale(0.8); }
+
+/* Pop-ups, shown one after another above the status cards */
+.popups { display: grid; gap: 6px; margin: 10px 0; }
+.popup {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 12px; border: 2px solid var(--amber-text); border-radius: 10px;
+  background: var(--card); color: var(--ink);
+  animation: popup-in 0.35s ease-out;
+}
+.popup-close {
+  min-width: 44px; min-height: 44px; border: 1px solid var(--edge); border-radius: 8px;
+  background: transparent; color: var(--ink); cursor: pointer; font: inherit;
+}
+@keyframes popup-in { from { opacity: 0; transform: translateY(-8px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* Status cards: text label, bold status word, one-line detail, optional button */
+.gcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.gcards[hidden] { display: none; }
+.gcard { border: 1px solid var(--edge); border-radius: 10px; padding: 8px 10px; background: var(--card); color: var(--ink); }
+/* Filled by status (data-status is set by story.js). Everything inside the
+   card, including its button, uses the card's own text colour. */
+.gcard[data-status="Missing"] { background: var(--pale-magenta); color: var(--on-magenta); border-color: var(--on-magenta); }
+.gcard[data-status="Pending"], .gcard[data-status="Waiting"], .gcard[data-status="Blocked"],
+.gcard[data-status="Follow-up"], .gcard[data-status="To do"], .gcard[data-status="Unfinished"] {
+  background: var(--pale-amber); color: var(--on-amber); border-color: var(--on-amber);
+}
+.gcard[data-status="Done"], .gcard[data-status="Documented"] { background: var(--pale-mint); color: var(--on-mint); border-color: var(--on-mint); }
+.gcard[data-status="Unverified"], .gcard[data-status="Vow open"], .gcard[data-status="More"] {
+  background: var(--pale-blue); color: var(--on-blue); border-color: var(--on-blue);
+}
+.gcard[data-status] .gcard-label { color: inherit; }
+.gcard[data-status] .btn { color: inherit; border-color: currentColor; }
+.gcard[data-status] :focus-visible { outline-color: currentColor; }
+.gcard-label { font-size: 0.8rem; color: var(--muted); }
+.gcard-status { display: block; font-size: 1.05rem; }
+.gcard-detail { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gcard .btn { margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .popup { animation: none; }
+}
+
+/* ---------- Haunted spots ---------- */
+.spots { list-style: none; margin: 8px 0 0; padding: 0; }
+.spot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  border: 1px dashed var(--amber-text);
+  animation: flick 2.4s infinite;
+}
+.spot.gone { animation: puff 0.5s forwards; }
+.spot button { border: 1px solid var(--amber-text); background: var(--pale-amber); color: var(--on-amber); border-radius: 6px; padding: 2px 10px; font-size: 0.8rem; }
+
+/* ---------- Glossary flip cards ---------- */
+.gl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr)); gap: 10px; margin-top: 10px; }
+.flip { perspective: 700px; height: 84px; min-height: 44px; border: 0; background: none; padding: 0; position: relative; }
+.flip.new { animation: cardin 0.6s both; }
+.flip.new::after { content: "👻"; position: absolute; top: -16px; right: -4px; font-size: 1.2rem; animation: peek 1.8s both; }
+.flip .in { position: relative; width: 100%; height: 100%; transition: transform 0.55s; transform-style: preserve-3d; }
+.flip.on .in { transform: rotateY(180deg); }
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.front { background: var(--card); color: var(--ink); font-weight: 700; border-color: var(--edge); }
+.back { transform: rotateY(180deg); background: var(--accent-pale); color: var(--on-accent); border-color: var(--accent-text); }
+
+/* ---------- Gate test result ---------- */
+#reasons { padding-left: 18px; }
+.num { font: 700 2.6rem Georgia, serif; color: var(--accent-text); }
+.sum {
+  white-space: pre-wrap;
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.9rem;
+  min-height: 100px;
+  max-height: 260px;
+  overflow: auto;
+  margin: 10px 0;
+}
+
+/* ---------- Vowkeeper panel (peeks down from the top) ---------- */
+.vk {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 50%;
+  transform: translate(-50%, -120%);
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  z-index: 9;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--pale-magenta);
+  color: var(--on-magenta);
+  border: 1px dashed var(--on-magenta);
+  border-radius: 0 0 14px 14px;
+  padding: 8px 12px;
+  width: min(94%, 440px);
+  max-height: 90vh;
+  overflow: auto;
+}
+/* Everything inside the pale magenta panel is navy, or sits on its own opaque surface. */
+.vk .muted, .vk .honesty, .vk a { color: inherit; }
+.vk .btn { color: var(--on-magenta); border-color: var(--on-magenta); background: transparent; }
+.vk .btn.main { background: var(--navy); color: var(--pale-magenta); border-color: var(--navy); }
+.vk :focus-visible { outline-color: var(--navy); }
+.vk.on { transform: translate(-50%, 0); }
+.vg { font-size: 2.2rem; filter: drop-shadow(0 0 6px var(--magenta)); }
+.vb { font-size: 0.86rem; flex: 1; min-width: 0; }
+
+/* ---------- Mascot and speech bubble ---------- */
+.buddy {
+  position: fixed;
+  right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  max-width: min(210px, 60vw);
+  pointer-events: none;
+}
+.bubble { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; font-size: 0.82rem; }
+.mascot { animation: float 5s ease-in-out infinite; filter: drop-shadow(0 0 14px var(--accent)); }
+.mascot svg { width: 84px; height: auto; display: block; }
+.mascot.jump { animation: jump 0.6s ease; }
+.mascot.shake { animation: shake 0.5s ease; }
+.eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+
+/* ---------- Click pops, gliding ghost, bats ---------- */
+.pop { position: fixed; z-index: 6; pointer-events: none; font-size: 1.6rem; animation: pop 1.3s ease-out forwards; }
+.glide { position: fixed; z-index: 6; pointer-events: none; font-size: 2.4rem; left: -60px; animation: fly 2.6s ease-in-out forwards; }
+.bat { position: fixed; left: -60px; font-size: 2rem; animation: fly 3.4s linear forwards; z-index: 6; pointer-events: none; }
+
+.note { color: var(--muted); font-size: 0.8rem; margin-top: 16px; }
+
+/* ---------- Mascot expressions: hover wiggle and click spin ---------- */
+@keyframes wiggle { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+@keyframes spin { to { transform: rotate(360deg) scale(1.1); } }
+.mascot.wiggle { animation: wiggle 0.45s ease; }
+.mascot.spin { animation: spin 0.7s ease; }
+
+/* ---------- Knowledge tray ---------- */
+.tray {
+  margin-top: 12px;
+  padding: 8px 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: flex-start;
+}
+.tray[hidden], .tray-group[hidden] { display: none; }
+.tray-title { flex-basis: 100%; margin: 0; font: 700 0.78rem Georgia, serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
+.tray-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 100%; }
+.tray-label { font-size: 0.72rem; color: var(--muted); }
+.tray-cards { display: flex; flex-wrap: wrap; gap: 6px; }
+.tray-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 44px;
+  max-width: 220px;
+  padding: 4px 10px;
+  text-align: left;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tray-card:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.tc-kind { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-text); font-weight: 700; }
+.tc-text { overflow-wrap: anywhere; }
+.tc-reason { font-size: 0.7rem; color: var(--muted); overflow-wrap: anywhere; }
+.tc-open { border-style: dashed; border-color: var(--amber-text); }
+.tc-vow { border-color: var(--magenta-text); }
+.tc-glossary { border-left: 4px solid var(--blue-text); }
+
+/* Decorative flying copy of a card (aria-hidden, no pointer events) */
+.tray-flyer {
+  position: fixed;
+  z-index: 9;
+  box-sizing: border-box;
+  padding: 4px 10px;
+  overflow: hidden;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--accent-text);
+  border-radius: 8px;
+  box-shadow: 0 0 14px var(--accent);
+  pointer-events: none;
+}
+.tf-open { border-style: dashed; }
+
+/* Focused detail view */
+.tray-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--scrim);
+}
+.tray-detail {
+  max-width: 560px;
+  max-height: 80vh;
+  overflow: auto;
+  padding: 18px;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--accent-text);
+  border-radius: 14px;
+}
+.td-title { margin: 0 0 10px; overflow-wrap: anywhere; }
+.td-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.td-reason { color: var(--muted); font-size: 0.85rem; }
+
+/* Words that triggered a flag */
+mark { padding: 0 2px; border-radius: 3px; color: var(--ink); background: var(--mark-amber); outline: 1px solid var(--amber-text); }
+mark.flag-vow { background: var(--mark-magenta); outline-color: var(--magenta-text); }
+.spot-text { display: block; }
+.spot-reason { display: block; font-size: 0.78rem; }
+/* ---------- Small screens (down to 320px) ---------- */
+@media (max-width: 480px) {
+  .wrap { padding: 12px 10px 170px; }
+  .page { padding: 14px; }
+  .gate { width: 112px; height: 136px; }
+  .web { font-size: 6rem; }
+  .guard { font-size: 2.2rem; }
+}
+
+/* ---------- Reduced motion: every animation and transition ends instantly ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tray-flyer { display: none; }
+  .bgwash i { transition: none; }
+  .fog i { animation: none; }
+  .villa .v-win { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ---------- Final reveal: summary sections and assembly overlay (task 19) ---------- */
+.sections { display: grid; gap: 10px; margin: 12px 0; }
+.sum-section { border: 1px solid var(--line, currentColor); border-radius: 10px; padding: 8px 12px; }
+.sum-section h3 { margin: 0 0 4px; font-size: 1rem; }
+.sum-section ul { margin: 0; padding-left: 1.2em; }
+/* Filled like the status cards. The border styles stay as a non-colour cue. */
+.sum-documented { background: var(--pale-mint); color: var(--on-mint); border-color: var(--on-mint); border-left: 4px solid var(--on-mint); }
+.sum-missing { background: var(--pale-magenta); color: var(--on-magenta); border-color: var(--on-magenta); border-left: 4px dashed var(--on-magenta); }
+.sum-unverified { background: var(--pale-blue); color: var(--on-blue); border-color: var(--on-blue); border-left: 4px double var(--on-blue); }
+.sum-section h3, .sum-section .muted { color: inherit; }
+.assembly { position: fixed; inset: 0; z-index: 9; pointer-events: none; }
+.assembly-svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+.assembly-line, .assembly-doc { stroke: var(--accent-text); stroke-width: 1.5; }
+.assembly-card {
+  position: absolute; box-sizing: border-box; padding: 4px 8px; overflow: hidden;
+  font-size: 0.75rem; color: var(--ink); background: var(--card);
+  border: 1px solid var(--accent-text); border-radius: 8px; white-space: nowrap; text-overflow: ellipsis;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .assembly { display: none; }
+}

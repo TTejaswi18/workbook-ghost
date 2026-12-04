@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workbook Ghost</title>
+  <link rel="stylesheet" href="core/ui/theme.css">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+    .villa {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 60vh;
+      color: var(--villa);
+      opacity: var(--villa-opacity);
+      filter: blur(3px);
+      pointer-events: none;
+    }
+    .villa .moon { fill: var(--moon); }
+    .villa .body { fill: var(--villa); }
+    .villa .win { fill: var(--villa-window); }
+    .fog {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 20% 80%, var(--fog-a), transparent 60%),
+        radial-gradient(ellipse at 80% 70%, var(--fog-b), transparent 60%);
+    }
+    main {
+      position: relative;
+      max-width: 34rem;
+      width: 100%;
+      padding: 32px 24px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 2.2rem; }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 1.05rem; }
+    nav { display: grid; gap: 14px; }
+    .big-link {
+      display: block;
+      padding: 18px 20px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 12px;
+      border: 2px solid var(--edge);
+      color: var(--ink);
+    }
+    .big-link.weekly { background: var(--pale-amber); color: var(--navy); }
+    .big-link.handover { background: var(--pale-blue); color: var(--navy); }
+    .big-link:hover { border-color: var(--ink); }
+    .big-link:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+    .note { margin: 24px 0 0; font-size: 0.9rem; color: var(--muted); }
+    @media (prefers-reduced-motion: no-preference) {
+      .big-link { transition: transform 0.15s ease; }
+      .big-link:hover { transform: translateY(-2px); }
+    }
+  </style>
+</head>
+<body>
+  <svg class="villa" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <circle class="moon" cx="320" cy="50" r="26"></circle>
+    <path class="body" d="M40 200 V110 L70 90 L100 110 V80 L130 40 L160 80 V100 H240 V80 L270 40 L300 80 V110 L330 90 L360 110 V200 Z"></path>
+    <rect class="win" x="116" y="90" width="12" height="18"></rect>
+    <rect class="win" x="142" y="90" width="12" height="18"></rect>
+    <rect class="win" x="256" y="90" width="12" height="18"></rect>
+    <rect class="win" x="282" y="90" width="12" height="18"></rect>
+    <rect class="win" x="190" y="140" width="14" height="22"></rect>
+  </svg>
+  <div class="fog" aria-hidden="true"></div>
+  <main>
+    <h1>Workbook Ghost</h1>
+    <p class="lead">Answer a few questions in a haunted story so the knowledge you hold is not lost.</p>
+    <nav aria-label="Choose an app">
+      <a class="big-link weekly" href="apps/weekly-log/">Weekly Log</a>
+      <a class="big-link handover" href="apps/handover-pack/">Handover Pack</a>
+    </nav>
+    <p class="note">Vow and haunted-spot detection uses simple keywords, so it can miss or misflag things.</p>
+  </main>
+</body>
+</html>
