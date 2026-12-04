@@ -104,7 +104,7 @@ Then open `http://localhost:3000/weekly-log/` or `http://localhost:3000/handover
 
 - `npm run build:dist` creates `dist/` and `dist.zip` (landing page, `shared/`, `weekly-log/`, `handover-pack/`, without test folders). Both are git-ignored.
 - `npm run build:pages` runs the dist build, then refreshes the generated files in `docs/` for GitHub Pages. It keeps `docs/PROJECT_STATUS.md` and `docs/.nojekyll`.
-- GitHub Pages is not enabled yet. Do not claim a live demo URL until it is.
+- GitHub Pages serves `docs/` on `main` at https://ttejaswi18.github.io/workbook-ghost/. Run `npm run build:pages` and push to update it.
 
 ## Design preservation
 

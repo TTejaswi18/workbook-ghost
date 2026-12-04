@@ -37,8 +37,8 @@ Passing: 14.1, 14.2, 14.3, 14.4, 14.7.
 
 ## Deployment
 
-- GitHub Pages is **not enabled** for https://github.com/TTejaswi18/workbook-ghost, so there is no live demo yet.
-- `docs/` holds an up-to-date copy of the built site. To publish: Settings → Pages → Deploy from a branch → `main` → `/docs` → Save.
+- GitHub Pages is enabled for https://github.com/TTejaswi18/workbook-ghost and serves `docs/` on `main` at https://ttejaswi18.github.io/workbook-ghost/.
+- `docs/` holds an up-to-date copy of the built site. Pages setting: Settings → Pages → Deploy from a branch → `main` → `/docs` → Save.
 
 ## Open items
 

@@ -267,16 +267,22 @@ Dark theme (follows the system setting).
 
 ## Demo
 
-**There is no live demo yet.** GitHub Pages is not enabled for this repository, so the site address returns a 404 today.
+The demo is live on GitHub Pages, served from the `docs/` folder on `main`:
 
-To publish it:
+- Landing page: https://ttejaswi18.github.io/workbook-ghost/
+- Weekly Log: https://ttejaswi18.github.io/workbook-ghost/weekly-log/
+- Handover Pack: https://ttejaswi18.github.io/workbook-ghost/handover-pack/
+
+Each visitor's answers stay in their own browser. Nothing is sent to a server.
+
+To publish an update, or to set Pages up again:
 
 1. Run `npm run build:pages` and commit the updated `docs/` folder to `main`.
 2. On GitHub open **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Pick the **main** branch and the **/docs** folder, then press **Save**.
 
-After GitHub finishes publishing, the site should be at https://ttejaswi18.github.io/workbook-ghost/ (**not live yet**).
+GitHub republishes the site a few minutes after each push to `main`.
 
 ## Project status
 
@@ -285,7 +291,7 @@ See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the verified status. In
 - The source is complete for both apps and the shared engine.
 - Unit and property tests pass (30 suites, 265 tests).
 - 8 of 13 end-to-end tests fail for the reasons listed above.
-- GitHub Pages is not enabled, so there is no live demo.
+- The demo is live on GitHub Pages at https://ttejaswi18.github.io/workbook-ghost/.
 - Story-flow task 24 is not done yet.
 
 ## Contributing
